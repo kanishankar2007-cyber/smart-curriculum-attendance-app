@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Attendance App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Smart Curriculum Activity and Attendance App</h1>
+        <p>Student Academic Management System</p>
+    </header>
+
+    <nav>
+        <button onclick="showPage('dashboard')">Dashboard</button>
+        <button onclick="showPage('students')">Students</button>
+        <button onclick="showPage('attendance')">Attendance</button>
+        <button onclick="showPage('activities')">Activities</button>
+        <button onclick="showPage('reports')">Reports</button>
+    </nav>
+
+    <main>
+
+        
+<section id="dashboard" class="page">
+    <h2>Dashboard</h2>
+    <p>Welcome to your student management system.</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Students</h3>
+            <p id="totalStudents">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Activities</h3>
+            <p id="totalActivities">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Attendance</h3>
+            <p id="totalAttendance">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Application Status</h3>
+            <p>Active</p>
+        </div>
+
+    </div>
+
+    <h3>Recent Activities</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Activity Name</th>
+                <th>Date</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+
+        <tbody id="recentActivityTable">
+        </tbody>
+    </table>
+
+</section>
+
+
+        <section id="students" class="page hidden">
+            <h2>Student Management</h2>
+
+            <div class="form-box">
+                <h3>Add New Student</h3>
+
+                <input type="text" id="studentName"
+                    placeholder="Enter student name">
+
+                <input type="text" id="rollNumber"
+                    placeholder="Enter roll number">
+
+                <input type="text" id="department"
+                    placeholder="Enter department">
+
+                <button onclick="addStudent()">Add Student</button>
+            </div>
+
+            <h3>Student Details</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Roll Number</th>
+                        <th>Department</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentTable">
+                </tbody>
+            </table>
+        </section>
+
+        <section id="attendance" class="page hidden">
+           
+<h2>Attendance Management</h2>
+
+<h3>Mark Student Attendance</h3>
+
+<div class="attendance-form">
+
+    <label for="attendanceStudent">Select Student:</label>
+
+    <select id="attendanceStudent">
+        <option value="">Select Student</option>
+    </select>
+
+    <br><br>
+
+    <label for="attendanceDate">Select Date:</label>
+
+    <input type="date" id="attendanceDate">
+
+    <br><br>
+
+    <label for="attendanceStatus">Attendance Status:</label>
+
+    <select id="attendanceStatus">
+        <option value="Present">Present</option>
+        <option value="Absent">Absent</option>
+    </select>
+
+    <br><br>
+
+    <button onclick="markAttendance()">Save Attendance</button>
+
+</div>
+
+<h3>Attendance Details</h3>
+<div id="attendanceStudents"></div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Student Name</th>
+            <th>Roll Number</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+
+    <tbody id="attendanceTable">
+    </tbody>
+</table>
+ 
+            
+        </section>
+
+        <section id="activities" class="page hidden">
+
+    <h2>Curriculum Activities</h2>
+
+    <h3>Add New Activity</h3>
+
+    <div class="form-box">
+
+        <input type="text" id="activityName"
+            placeholder="Enter activity name">
+
+        <input type="date" id="activityDate">
+
+        <textarea id="activityDescription"
+            placeholder="Enter activity description"></textarea>
+
+        <button onclick="addActivity()">Add Activity</button>
+
+    </div>
+
+    <h3>Activity Details</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Activity Name</th>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="activityTable"></tbody>
+    </table>
+
+</section>
+
+       <section id="reports" class="page hidden">
+
+    <h2>Attendance Reports</h2>
+
+    <h3>Overall Summary</h3>
+
+    <div class="report-summary">
+
+        <div class="report-card">
+            <h3>Total Students</h3>
+            <p id="totalReportStudents">0</p>
+        </div>
+
+        <div class="report-card">
+            <h3>Present Records</h3>
+            <p id="totalPresent">0</p>
+        </div>
+
+        <div class="report-card">
+            <h3>Absent Records</h3>
+            <p id="totalAbsent">0</p>
+        </div>
+
+        <div class="report-card">
+            <h3>Total Activities</h3>
+            <p id="totalReportActivities">0</p>
+        </div>
+
+    </div>
+<button onclick="downloadAttendanceReport()">
+    Download Attendance Report
+</button>
+
+    <h3>Student Attendance Details</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Roll Number</th>
+                <th>Present</th>
+                <th>Absent</th>
+            </tr>
+        </thead>
+
+        <tbody id="reportTable"></tbody>
+    </table>
+
+</section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
