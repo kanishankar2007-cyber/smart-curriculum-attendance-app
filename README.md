@@ -1,3 +1,7 @@
+## Live Demo
+Click below to visit our website:
+[Smart Curriculum Activity and Attendance App](https://kanishankar2007-cyber.github.io/smart-curriculum-attendance-app/)
+
 # Smart Curriculum Activity and Attendance App
 
 ## Project Description
@@ -35,6 +39,4 @@ To simplify student attendance management and curriculum activity tracking throu
 ## Conclusion
 This application provides an organized way to manage student information, attendance, and curriculum activities digitally.
 
-## Live Demo
-Click below to visit our website:
-[Smart Curriculum Activity and Attendance App](https://kanishankar2007-cyber.github.io/smart-curriculum-attendance-app/)
+
