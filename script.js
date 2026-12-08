@@ -422,6 +422,7 @@ function deleteActivity(index) {
         displayActivities();
     }
 }
+
 function downloadAttendanceReport() {
 
     let csv = "Student Name,Roll Number,Date,Status\n";
@@ -429,13 +430,13 @@ function downloadAttendanceReport() {
     attendanceRecords.forEach(function(record) {
 
         let student = students.find(function(s) {
-            return s.rollNumber === record.rollNumber;
+            return s.roll === record.roll;
         });
 
-        let studentName = student ? student.name : "Unknown";
+        let studentName = student ? student.name : record.name;
 
         csv += studentName + "," +
-               record.rollNumber + "," +
+               record.roll + "," +
                record.date + "," +
                record.status + "\n";
 
@@ -454,3 +455,8 @@ function downloadAttendanceReport() {
 
     URL.revokeObjectURL(link.href);
 }
+
+
+       
+
+  
